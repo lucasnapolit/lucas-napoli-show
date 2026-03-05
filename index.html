@@ -1107,6 +1107,73 @@
     .mt-20 { margin-top: 20px; }
     .gap-20 { display: grid; gap: 20px; }
 
+    /* ============================================================
+       AUDIO PLAYER STYLES
+    ============================================================ */
+    .audio-player {
+      background: rgba(232,200,74,0.05);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 24px;
+    }
+    .audio-player .player-title {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .audio-player .tracks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .audio-player .track {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 4px;
+    }
+    .audio-player .track:hover {
+      background: rgba(232,200,74,0.08);
+    }
+    .audio-player .play-pause-btn {
+      width: 32px;
+      height: 32px;
+      background: var(--gold);
+      color: var(--black);
+      border-radius: 4px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .audio-player .play-pause-btn:hover {
+      background: #fff;
+      transform: scale(1.05);
+    }
+    .audio-player .track-name {
+      flex: 1;
+      font-size: 0.9rem;
+      color: #ddd;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .audio-player .track-time {
+      font-size: 0.8rem;
+      color: #888;
+      min-width: 40px;
+      text-align: right;
+    }
+
   </style>
 </head>
 <body>
@@ -1308,6 +1375,8 @@
         -->
      
     </div>
+
+   
   </div>
 </section>
 
@@ -1350,14 +1419,12 @@
             <span class="ref-tag">Los Palmeras</span>
           </div>
           <!-- VIDEO CUMBIA -->
-          <div class="vid-ph mt-30">
-            <div class="vid-ph-inner">
-              <div class="vid-ph-icon">▶</div>
-              <p><strong>Video · Cumbia en vivo</strong></p>
-              <code>Embed YouTube o MP4 local</code>
-            </div>
+          <div class="video-wrap">
+            <video controls poster="portadav.jpg">
+              <source src="videoBailable.mp4" type="video/mp4">
+            </video>
           </div>
-        </div>
+        </div> 
         
         <div class="reveal">
           <!-- CARRUSEL CUMBIA -->
@@ -1383,6 +1450,47 @@
             </div>
           </div>
         </div>
+        
+        <div class="audio-player">
+          <div class="player-title">🎵 Playlist Bailable</div>
+          <div class="tracks">
+            <div class="track" data-src="tambotambo.mp3">
+              <button class="play-pause-btn">▶</button>
+              <span class="track-name">Tambo-Tambo-Cumbita</span>
+              <span class="track-time">0:00</span>
+            </div>
+            <div class="track" data-src="tambotambo2.mp3">
+              <button class="play-pause-btn">▶</button>
+              <span class="track-name">Tambo-Tambo- Falsas Promesas</span>
+              <span class="track-time">0:00</span>
+            </div>
+            <div class="track" data-src="RAFAGA.mp3">
+              <button class="play-pause-btn">▶</button>
+              <span class="track-name">Rafaga Mix</span>
+              <span class="track-time">0:00</span>
+            </div>
+            <div class="track" data-src="5minutos.mp3">
+              <button class="play-pause-btn">▶</button>
+              <span class="track-name">La konga - 5 Minutos cuarteto (en vivo)</span>
+              <span class="track-time">0:00</span>
+            </div>
+            <div class="track" data-src="universopararelo.mp3">
+              <button class="play-pause-btn">▶</button>
+              <span class="track-name">La konga - Universo paralelo </span>
+              <span class="track-time">0:00</span>
+            </div>
+              <div class="track" data-src="pereyra.mp3">
+              <button class="play-pause-btn">▶</button>
+              <span class="track-name">Luciano Peryra + un poco de ruido - si no es muy tarde</span>
+              <span class="track-time">0:00</span>
+            </div>
+             <div class="track" data-src="vente.mp3">
+              <button class="play-pause-btn">▶</button>
+              <span class="track-name">Ricky Martin - Vente pa ca </span>
+              <span class="track-time">0:00</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1404,13 +1512,7 @@
             <span class="ref-tag">Daddy Yankee</span>
             <span class="ref-tag">Maluma</span>
           </div>
-          <div class="vid-ph mt-30">
-            <div class="vid-ph-inner">
-              <div class="vid-ph-icon">▶</div>
-              <p><strong>Video · Performance reggaetón</strong></p>
-              <code>Embed YouTube o MP4 local</code>
-            </div>
-          </div>
+         
         </div>
         <div class="reveal">
           <div class="carousel" data-carousel>
@@ -1430,6 +1532,27 @@
             </div>
           </div>
         </div>
+       <!-- TAB: CUARTETO  
+        <div class="audio-player">
+          <div class="player-title">🎵 Playlist Reggaetón</div>
+          <div class="tracks">
+            <div class="track" data-src="tracks/reggaeton-1.mp3">
+              <button class="play-pause-btn">▶</button>
+              <span class="track-name">Tema 1</span>
+              <span class="track-time">0:00</span>
+            </div>
+            <div class="track" data-src="tracks/reggaeton-2.mp3">
+              <button class="play-pause-btn">▶</button>
+              <span class="track-name">Tema 2</span>
+              <span class="track-time">0:00</span>
+            </div>
+            <div class="track" data-src="tracks/reggaeton-3.mp3">
+              <button class="play-pause-btn">▶</button>
+              <span class="track-name">Tema 3</span>
+              <span class="track-time">0:00</span>
+            </div>
+          </div>
+        </div> -->
       </div>
     </div>
 
@@ -1453,13 +1576,7 @@
               <p style="margin-top:6px; font-size:0.85rem; color:#aaa">El mejor de dos mundos. Transiciones fluidas sin cortes.</p>
             </div>
           </div>
-          <div class="vid-ph mt-30">
-            <div class="vid-ph-inner">
-              <div class="vid-ph-icon">▶</div>
-              <p><strong>Video · Show casamiento / evento privado</strong></p>
-              <code>Embed YouTube o MP4 local</code>
-            </div>
-          </div>
+         
         </div>
         <div class="reveal">
           <div class="carousel" data-carousel>
@@ -1483,9 +1600,32 @@
             </div>
           </div>
         </div>
+        
+       <!-- <div class="audio-player">
+          <div class="player-title">🎵 Playlist Cuarteto</div>
+          <div class="tracks">
+            <div class="track" data-src="tracks/cuarteto-1.mp3">
+              <button class="play-pause-btn">▶</button>
+              <span class="track-name">Tema 1</span>
+              <span class="track-time">0:00</span>
+            </div>
+            <div class="track" data-src="tracks/cuarteto-2.mp3">
+              <button class="play-pause-btn">▶</button>
+              <span class="track-name">Tema 2</span>
+              <span class="track-time">0:00</span>
+            </div>
+            <div class="track" data-src="tracks/cuarteto-3.mp3">
+              <button class="play-pause-btn">▶</button>
+              <span class="track-name">Tema 3</span>
+              <span class="track-time">0:00</span>
+            </div>
+          </div>
+        </div> -->
       </div>
     </div>
 
+    
+    </div>
   </div>
 </section>
 
@@ -1536,6 +1676,27 @@
         </div>
       </div>
     </div>
+<!--
+    <div class="audio-player">
+      <div class="player-title">🎵 Playlist Rock Nacional</div>
+      <div class="tracks">
+        <div class="track" data-src="tracks/rock-nacional-1.mp3">
+          <button class="play-pause-btn">▶</button>
+          <span class="track-name">Tema 1</span>
+          <span class="track-time">0:00</span>
+        </div>
+        <div class="track" data-src="tracks/rock-nacional-2.mp3">
+          <button class="play-pause-btn">▶</button>
+          <span class="track-name">Tema 2</span>
+          <span class="track-time">0:00</span>
+        </div>
+        <div class="track" data-src="tracks/rock-nacional-3.mp3">
+          <button class="play-pause-btn">▶</button>
+          <span class="track-name">Tema 3</span>
+          <span class="track-time">0:00</span>
+        </div>
+      </div>
+    </div> -->
   </div>
 </section>
 
@@ -1576,11 +1737,16 @@
         </div>
 
         <!-- VIDEO 60s-80s -->
-        <div class="decade-video">
-          <div class="vid-ph">
-            <div class="vid-ph-inner">
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/pmXBmo0r9mE?si=WSNTDYEqg0YSVqzt" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div>
+         <div class="video-wrap">
+            <video controls poster="portadaR.jpg">
+              <source src="sweet.mp4" type="video/mp4">
+            </video>
+          </div>
+           <div class="video-wrap">
+            <video controls poster="portadar1.jpg">
+              <source src="bonjo.mp4" type="video/mp4">
+            </video>
+          </div>
             
           </div>
         </div>
@@ -1604,6 +1770,27 @@
       </div>
 
     </div>
+
+   <!-- <div class="audio-player">
+      <div class="player-title">🎵 Playlist Rock Internacional</div>
+      <div class="tracks">
+        <div class="track" data-src="tracks/rock-int-1.mp3">
+          <button class="play-pause-btn">▶</button>
+          <span class="track-name">Tema 1</span>
+          <span class="track-time">0:00</span>
+        </div>
+        <div class="track" data-src="tracks/rock-int-2.mp3">
+          <button class="play-pause-btn">▶</button>
+          <span class="track-name">Tema 2</span>
+          <span class="track-time">0:00</span>
+        </div>
+        <div class="track" data-src="tracks/rock-int-3.mp3">
+          <button class="play-pause-btn">▶</button>
+          <span class="track-name">Tema 3</span>
+          <span class="track-time">0:00</span>
+        </div>
+      </div> 
+    </div>-->
   </div>
 </section>
 
@@ -1637,13 +1824,7 @@
         </div>
 
         <!-- VIDEO LATINO -->
-        <div class="vid-ph">
-          <div class="vid-ph-inner">
-            <div class="vid-ph-icon">▶</div>
-            <p><strong>Video · Latino Pop en vivo</strong></p>
-            <code>Embed YouTube o MP4 local</code>
-          </div>
-        </div>
+        
       </div>
 
       <div class="reveal">
@@ -1658,6 +1839,27 @@
       </div>
 
     </div>
+
+    <!-- <div class="audio-player">
+      <div class="player-title">🎵 Playlist Latino</div>
+      <div class="tracks">
+        <div class="track" data-src="tracks/latino-1.mp3">
+          <button class="play-pause-btn">▶</button> 
+          <span class="track-name">Tema 1</span>
+          <span class="track-time">0:00</span>
+        </div>
+        <div class="track" data-src="tracks/latino-2.mp3">
+          <button class="play-pause-btn">▶</button>
+          <span class="track-name">Tema 2</span>
+          <span class="track-time">0:00</span>
+        </div>
+        <div class="track" data-src="tracks/latino-3.mp3">
+          <button class="play-pause-btn">▶</button>
+          <span class="track-name">Tema 3</span>
+          <span class="track-time">0:00</span>
+        </div>
+      </div>
+    </div>-->
   </div>
 </section>
 
@@ -1678,13 +1880,11 @@
         </div>
 
         <!-- VIDEO MELÓDICO -->
-        <div class="vid-ph">
-          <div class="vid-ph-inner">
-            <div class="vid-ph-icon">▶</div>
-            <p><strong>Video · Show íntimo / Romántico</strong></p>
-            <code>Embed YouTube o MP4 local</code>
+        <div class="video-wrap">
+            <video controls poster="roma.jpg">
+              <source src="videoRomantic.mp4" type="video/mp4">
+            </video>
           </div>
-        </div>
       </div>
 
       <div class="reveal">
@@ -1719,6 +1919,27 @@
       </div>
 
     </div>
+
+    <!-- <div class="audio-player">
+      <div class="player-title">🎵 Playlist Melódico</div>
+      <div class="tracks">
+        <div class="track" data-src="tracks/asieraella.wav">
+          <button class="play-pause-btn">▶</button>
+          <span class="track-name">Cristian Castro - Así Era Ella</span>
+          <span class="track-time">0:00</span>
+        </div>
+        <div class="track" data-src="tracks/melodico-2.mp3">
+          <button class="play-pause-btn">▶</button>
+          <span class="track-name">Tema 2</span>
+          <span class="track-time">0:00</span>
+        </div>
+        <div class="track" data-src="tracks/melodico-3.mp3">
+          <button class="play-pause-btn">▶</button>
+          <span class="track-name">Tema 3</span>
+          <span class="track-time">0:00</span>
+        </div>
+      </div>
+    </div> -->
   </div>
 </section>
 
@@ -1949,6 +2170,73 @@
         el.style.opacity   = '1';
         el.style.transform = 'translateY(0)';
       }, 100);
+    });
+  });
+
+  // ============================================================
+  // AUDIO PLAYER FUNCTIONALITY
+  // ============================================================
+  let currentAudio = null; // Track globally playing audio
+
+  document.querySelectorAll('.play-pause-btn').forEach(button => {
+    button.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const track = button.closest('.track');
+      const trackSrc = track.getAttribute('data-src');
+      const timeDisplay = track.querySelector('.track-time');
+
+      // If this button's audio is already playing, pause it
+      if (currentAudio && currentAudio.button === button) {
+        currentAudio.audio.pause();
+        button.textContent = '▶';
+        currentAudio = null;
+        return;
+      }
+
+      // Stop any other currently playing audio
+      if (currentAudio) {
+        currentAudio.audio.pause();
+        currentAudio.button.textContent = '▶';
+      }
+
+      // Create new audio object for this track
+      const audio = new Audio(trackSrc);
+      
+      // Update time display on time update
+      audio.addEventListener('timeupdate', () => {
+        const minutes = Math.floor(audio.currentTime / 60);
+        const seconds = Math.floor(audio.currentTime % 60);
+        timeDisplay.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+      });
+
+      // When audio ends, reset button and clear current
+      audio.addEventListener('ended', () => {
+        button.textContent = '▶';
+        timeDisplay.textContent = '0:00';
+        currentAudio = null;
+      });
+
+      // Handle errors gracefully
+      audio.addEventListener('error', () => {
+        console.warn('Could not load audio:', trackSrc);
+        button.textContent = '▶';
+        timeDisplay.textContent = '0:00';
+        currentAudio = null;
+      });
+
+      // Play the audio
+      audio.play().catch(err => {
+        console.error('Playback error:', err);
+        button.textContent = '▶';
+        timeDisplay.textContent = '0:00';
+        currentAudio = null;
+      });
+
+      // Update button and track current audio
+      button.textContent = '❚❚';
+      currentAudio = { audio, button };
     });
   });
 </script>
